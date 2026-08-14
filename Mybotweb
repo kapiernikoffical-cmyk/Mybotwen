@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Button - Mini App</title>
+  <!-- Telegram Web App JS SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #131b26;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .main-screen {
+      text-align: center;
+    }
+
+    .primary-btn {
+      background-color: #2481cc;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    /* Modal / Popup UI */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      padding: 12px;
+    }
+
+    .modal-box {
+      background-color: #212d3b;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h3 {
+      font-size: 18px;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: #8e9ca8;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: #9ab0c2;
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      background-color: #17212b;
+      border: 1px solid #2f3e4e;
+      color: white;
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: #5288c1;
+    }
+
+    /* Emoji Section */
+    .emoji-box {
+      border: 1px solid #2f3e4e;
+      border-radius: 8px;
+      padding: 10px;
+      background-color: #1b2633;
+    }
+
+    .emoji-list {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 22px;
+      flex-wrap: wrap;
+    }
+
+    .emoji-item {
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: #242f3d;
+      user-select: none;
+    }
+
+    .emoji-item.selected {
+      outline: 2px solid #5288c1;
+      background: #2b5278;
+    }
+
+    /* Actions */
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn-delete {
+      flex: 1;
+      background-color: #e53935;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .btn-save {
+      flex: 1;
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Main View -->
+  <div class="main-screen">
+    <button class="primary-btn" id="openBtn">Post တင်ရန် နှိပ်ပါ</button>
+  </div>
+
+  <!-- Modal / Settings Popup -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Manage Button</h3>
+        <button class="close-btn" id="closeBtn">&times;</button>
+      </div>
+
+      <!-- Action Type Selector -->
+      <div class="form-group">
+        <label>Type ရွေးချယ်ပါ</label>
+        <select id="actionType">
+          <option value="link">Link</option>
+          <option value="share">Share</option>
+          <option value="copy">Copy</option>
+          <option value="comment">Comment</option>
+        </select>
+      </div>
+
+      <!-- Name Input -->
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" id="btnName" placeholder="ခလုတ်အမည် ထည့်ပါ">
+      </div>
+
+      <!-- Link Input -->
+      <div class="form-group">
+        <label>Social Media Link</label>
+        <input type="url" id="btnLink" placeholder="https://t.me/..., https://facebook.com/...">
+      </div>
+
+      <!-- Background Color Selection -->
+      <div class="form-group">
+        <label>Background color</label>
+        <select id="btnColor">
+          <option value="transparent">Transparent</option>
+          <option value="primary">Primary Color</option>
+          <option value="red">Red</option>
+          <option value="green">Green</option>
+        </select>
+      </div>
+
+      <!-- Premium Emoji Section -->
+      <div class="form-group">
+        <label>Set Premium emoji</label>
+        <div class="emoji-box">
+          <input type="text" id="emojiSearch" placeholder="Search by pack name or emoji link..." onkeyup="filterEmojis()">
+          
+          <div class="emoji-list" id="emojiContainer">
+            <span class="emoji-item" data-pack="reactions" data-link="https://t.me/addemoji/reactions_pack" onclick="selectEmoji(this)">👀</span>
+            <span class="emoji-item" data-pack="news" data-link="https://t.me/addemoji/news_pack" onclick="selectEmoji(this)">📰</span>
+            <span class="emoji-item" data-pack="happy" data-link="https://t.me/addemoji/happy_pack" onclick="selectEmoji(this)">😃</span>
+            <span class="emoji-item" data-pack="telegram" data-link="https://t.me/addemoji/tg_pack" onclick="selectEmoji(this)">✈️</span>
+            <span class="emoji-item" data-pack="cool" data-link="https://t.me/addemoji/cool_pack" onclick="selectEmoji(this)">🥶</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="modal-actions">
+        <button class="btn-delete" id="deleteBtn">ပယ်ဖျက်မည်</button>
+        <button class="btn-save" id="saveBtn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Initialize Telegram WebApp
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.expand(); // Full screen ဖွင့်ပေးရန်
+    }
+
+    const openBtn = document.getElementById('openBtn');
+    const closeBtn = document.getElementById('closeBtn');
+    const modalOverlay = document.getElementById('modalOverlay');
+    const deleteBtn = document.getElementById('deleteBtn');
+    const saveBtn = document.getElementById('saveBtn');
+    let selectedEmojiValue = "";
+
+    // Open / Close Modal
+    openBtn.onclick = () => modalOverlay.style.display = 'flex';
+    closeBtn.onclick = () => modalOverlay.style.display = 'none';
+
+    // Emoji Select Function
+    function selectEmoji(element) {
+      document.querySelectorAll('.emoji-item').forEach(el => el.classList.remove('selected'));
+      element.classList.add('selected');
+      selectedEmojiValue = element.innerText;
+    }
+
+    // Emoji Search (Pack name or Link)
+    function filterEmojis() {
+      const query = document.getElementById('emojiSearch').value.toLowerCase();
+      const items = document.querySelectorAll('.emoji-item');
+      items.forEach(item => {
+        const pack = item.getAttribute('data-pack').toLowerCase();
+        const link = item.getAttribute('data-link').toLowerCase();
+        const emoji = item.innerText;
+
+        if (pack.includes(query) || link.includes(query) || emoji.includes(query)) {
+          item.style.display = 'inline-block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    // Delete / Reset
+    deleteBtn.onclick = () => {
+      document.getElementById('btnName').value = "";
+      document.getElementById('btnLink').value = "";
+      document.getElementById('actionType').value = "link";
+      document.getElementById('btnColor').value = "transparent";
+      document.getElementById('emojiSearch').value = "";
+      document.querySelectorAll('.emoji-item').forEach(el => el.classList.remove('selected'));
+      selectedEmojiValue = "";
+      modalOverlay.style.display = 'none';
+    };
+
+    // Save Data & Send back to Telegram Bot
+    saveBtn.onclick = () => {
+      const payload = {
+        actionType: document.getElementById('actionType').value,
+        name: document.getElementById('btnName').value,
+        link: document.getElementById('btnLink').value,
+        bgColor: document.getElementById('btnColor').value,
+        emoji: selectedEmojiValue
+      };
+
+      if (!payload.name) {
+        alert("ကျေးဇူးပြု၍ Name ထည့်သွင်းပေးပါ။");
+        return;
+      }
+
+      // Telegram Bot ဆီ Data ပြန်ပို့ပေးခြင်း
+      if (tg && tg.sendData) {
+        tg.sendData(JSON.stringify(payload));
+      } else {
+        console.log("Saved Data:", payload);
+        alert("Data သိမ်းဆည်းပြီးပါပြီ: \n" + JSON.stringify(payload, null, 2));
+      }
+
+      modalOverlay.style.display = 'none';
+    };
+  </script>
+</body>
+</html>
