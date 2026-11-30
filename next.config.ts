@@ -1,16 +1,14 @@
 import type { NextConfig } from "next";
 
+const chromiumBin = "./node_modules/@sparticuz/chromium/bin/**";
+
 const nextConfig: NextConfig = {
-  serverExternalPackages: ["playwright", "playwright-core", "@sparticuz/chromium"],
+  // Keep Chromium out of the webpack bundle; include its bin assets in the function trace.
+  serverExternalPackages: ["playwright-core", "@sparticuz/chromium", "playwright"],
   outputFileTracingIncludes: {
-    "/api/analyze": [
-      "./node_modules/@sparticuz/chromium/bin/**/*",
-      "./node_modules/@sparticuz/chromium/**/*",
-    ],
-    "src/app/api/analyze/route": [
-      "./node_modules/@sparticuz/chromium/bin/**/*",
-      "./node_modules/@sparticuz/chromium/**/*",
-    ],
+    "/api/analyze": [chromiumBin],
+    "/src/app/api/analyze/route": [chromiumBin],
+    "src/app/api/analyze/route": [chromiumBin],
   },
   experimental: {
     serverActions: {

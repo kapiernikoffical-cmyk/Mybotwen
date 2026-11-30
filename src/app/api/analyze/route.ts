@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-import { analyzeUrl } from "@/lib/analyzer/browser";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -45,6 +44,8 @@ export async function POST(req: NextRequest) {
       return jsonError("INVALID_URL", "URL ထည့်သွင်းရန် လိုအပ်သည်။", 400);
     }
 
+    // Dynamic import so module-load failures still return JSON.
+    const { analyzeUrl } = await import("@/lib/analyzer/browser");
     const result = await analyzeUrl(url);
 
     if (!result.ok) {
@@ -60,11 +61,10 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(result);
   } catch (err) {
     const message = err instanceof Error ? err.message : "Server error";
-    const stack = err instanceof Error ? err.stack : undefined;
-    console.error("[api/analyze]", message, stack);
+    console.error("[api/analyze]", message, err instanceof Error ? err.stack : err);
     return jsonError(
       "RENDER_FAILED",
-      "Analysis server error — Vercel ပေါ်တွင် Chromium launch မအောင်မြင်နိုင်သည်။",
+      "Analysis server error — Chromium launch မအောင်မြင်နိုင်သည်။",
       500,
       message,
     );
