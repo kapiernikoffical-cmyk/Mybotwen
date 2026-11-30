@@ -1,0 +1,38 @@
+# UI implementation prompt
+Source final URL: https://example.com/
+Captured at: 2026-11-30T09:46:41.139Z
+
+## Page-wide design rules
+- Viewport analyzed: 1440×900.
+- Default font: system-ui, sans-serif at 16px, text color rgb(0, 0, 0).
+- Background: solid fill rgba(0, 0, 0, 0).
+- Max observed content width: 416px.
+- Primary action candidate: button:Learn more.
+
+## Implementation instructions (visual order, desktop 1440×900)
+
+### 1. Content section 1 (content)
+Place this section at approximately y=0px with width 480px and height 820px.
+Container width: 416px. Alignment: block; max-width 416px; text-align center; child visually centered.
+Use 1 column(s) with gap normal.
+Padding: 225px 32px 32px 32px. Margin: 0px 480px 0px 480px.
+Typography: system-ui, sans-serif / 16px / weight 400 / line-height 25.6px / color rgb(0, 0, 0).
+Foreground: rgb(0, 0, 0). Background: solid fill rgba(0, 0, 0, 0).
+Border: width 0px 0px 0px 0px, style none none none none, color rgb(0, 0, 0) rgb(0, 0, 0) rgb(0, 0, 0) rgb(0, 0, 0), radius 0px.
+Box shadow: none.
+- Button "Learn more": size 87px×22px, padding 0px 0px 0px 0px, fill rgba(0, 0, 0, 0), text 16px/400/rgb(0, 0, 238), border 0px 0px 0px 0px none none none none rgb(0, 0, 238) rgb(0, 0, 238) rgb(0, 0, 238) rgb(0, 0, 238), radius 0px. Measured position: x=677px, y=763px within section "Content section 1".
+  Place this control 763px from the section top edge and 197px from the section left edge.
+  Hover state (measured, not activated): background rgba(0, 0, 0, 0), color rgb(0, 0, 238), border 0px none rgb(0, 0, 238), shadow none, outline 3px none rgb(0, 0, 238).
+  Keyboard-focus state (measured, not activated): background rgba(0, 0, 0, 0), color rgb(0, 0, 238), outline 1px auto rgb(16, 16, 16), shadow none.
+
+## Mobile layout changes (390×844 vs 1440×900)
+### Content section 1
+- Width 480px (desktop) → 390px (mobile).
+- Height 820px (desktop) → 921px (mobile).
+- Exact breakpoint: not claimed (no accessible CSS media-rule evidence for a specific value).
+
+## Measured interaction states
+Only the following hover/focus values were measured without activating controls. Use Unavailable where measurement failed.
+- "Learn more": hover=rgba(0, 0, 0, 0); focus=1px auto rgb(16, 16, 16)
+
+Implement from the measured values above. Do not invent spacing, colors, or breakpoints that were not observed.

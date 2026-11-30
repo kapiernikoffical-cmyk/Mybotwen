@@ -1,0 +1,28 @@
+{
+  "sectionBackground": {
+    "reported": "rgba(0, 0, 0, 0)",
+    "live": "rgba(0, 0, 0, 0)",
+    "match": true
+  },
+  "button": {
+    "reported": {
+      "label": "Learn more",
+      "fill": "rgba(0, 0, 0, 0)",
+      "radius": "0px",
+      "size": "87x22",
+      "color": "rgb(0, 0, 238)"
+    },
+    "live": {
+      "text": "Learn more",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)",
+      "radius": "0px",
+      "w": 87,
+      "h": 22,
+      "pad": "0px 0px 0px 0px"
+    },
+    "labelMatch": true,
+    "fillMatch": true,
+    "radiusMatch": true
+  }
+}
