@@ -1,0 +1,338 @@
+{
+  "ok": true,
+  "requestedUrl": "https://example.com/",
+  "finalUrl": "https://example.com/",
+  "analyzedAt": "2026-11-30T09:46:41.139Z",
+  "desktop": {
+    "viewport": {
+      "id": "desktop",
+      "width": 1440,
+      "height": 900,
+      "label": "1440×900"
+    },
+    "finalUrl": "https://example.com/",
+    "capturedAt": "2026-11-30T09:46:39.796Z",
+    "screenshotBase64": "[62684 bytes jpeg base64 omitted]",
+    "pageWidth": 1440,
+    "pageHeight": 900,
+    "sections": [
+      {
+        "id": "section-1",
+        "role": "content",
+        "label": "Content section 1",
+        "selectorHint": "body",
+        "bounds": {
+          "x": 480,
+          "y": 0,
+          "width": 480,
+          "height": 820
+        },
+        "containerWidth": 416,
+        "alignment": "block; max-width 416px; text-align center; child visually centered",
+        "columns": 1,
+        "gap": "normal",
+        "padding": {
+          "top": 225,
+          "right": 32,
+          "bottom": 32,
+          "left": 32
+        },
+        "margin": {
+          "top": 0,
+          "right": 480,
+          "bottom": 0,
+          "left": 480
+        },
+        "typography": {
+          "fontFamily": "system-ui, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "25.6px",
+          "letterSpacing": "normal",
+          "color": "rgb(0, 0, 0)",
+          "textAlign": "center",
+          "textTransform": "none"
+        },
+        "foreground": "rgb(0, 0, 0)",
+        "background": {
+          "kind": "solid",
+          "color": "rgba(0, 0, 0, 0)",
+          "image": "none",
+          "gradient": null,
+          "notes": []
+        },
+        "border": {
+          "width": "0px 0px 0px 0px",
+          "style": "none none none none",
+          "color": "rgb(0, 0, 0) rgb(0, 0, 0) rgb(0, 0, 0) rgb(0, 0, 0)",
+          "radius": "0px"
+        },
+        "shadow": {
+          "boxShadow": "none"
+        },
+        "childrenSummary": "8 visible children"
+      }
+    ],
+    "buttons": [
+      {
+        "id": "button-1",
+        "label": "Learn more",
+        "sectionId": "section-1",
+        "tagName": "a",
+        "bounds": {
+          "x": 677,
+          "y": 763,
+          "width": 87,
+          "height": 22
+        },
+        "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "fill": "rgba(0, 0, 0, 0)",
+        "typography": {
+          "fontFamily": "system-ui, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "25.6px",
+          "letterSpacing": "normal",
+          "color": "rgb(0, 0, 238)",
+          "textAlign": "center",
+          "textTransform": "none"
+        },
+        "border": {
+          "width": "0px 0px 0px 0px",
+          "style": "none none none none",
+          "color": "rgb(0, 0, 238) rgb(0, 0, 238) rgb(0, 0, 238) rgb(0, 0, 238)",
+          "radius": "0px"
+        },
+        "radius": "0px",
+        "hover": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 238)",
+          "border": "0px none rgb(0, 0, 238)",
+          "boxShadow": "none",
+          "outline": "3px none rgb(0, 0, 238)",
+          "transform": "none"
+        },
+        "focusVisible": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 238)",
+          "border": "0px none rgb(0, 0, 238)",
+          "boxShadow": "none",
+          "outline": "1px auto rgb(16, 16, 16)",
+          "transform": "none"
+        }
+      }
+    ],
+    "pageRules": {
+      "bodyBackground": {
+        "kind": "solid",
+        "color": "rgba(0, 0, 0, 0)",
+        "image": "none",
+        "gradient": null,
+        "notes": []
+      },
+      "defaultFontFamily": "system-ui, sans-serif",
+      "defaultFontSize": "16px",
+      "defaultTextColor": "rgb(0, 0, 0)",
+      "maxContentWidth": 416,
+      "primaryActionSelector": "button:Learn more"
+    }
+  },
+  "mobile": {
+    "viewport": {
+      "id": "mobile",
+      "width": 390,
+      "height": 844,
+      "label": "390×844"
+    },
+    "finalUrl": "https://example.com/",
+    "capturedAt": "2026-11-30T09:46:40.965Z",
+    "screenshotBase64": "[51880 bytes jpeg base64 omitted]",
+    "pageWidth": 390,
+    "pageHeight": 921,
+    "sections": [
+      {
+        "id": "section-1",
+        "role": "content",
+        "label": "Content section 1",
+        "selectorHint": "body",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 921
+        },
+        "containerWidth": 416,
+        "alignment": "block; max-width 416px; text-align center; child visually centered",
+        "columns": 1,
+        "gap": "normal",
+        "padding": {
+          "top": 211,
+          "right": 32,
+          "bottom": 32,
+          "left": 32
+        },
+        "margin": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "typography": {
+          "fontFamily": "system-ui, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "25.6px",
+          "letterSpacing": "normal",
+          "color": "rgb(0, 0, 0)",
+          "textAlign": "center",
+          "textTransform": "none"
+        },
+        "foreground": "rgb(0, 0, 0)",
+        "background": {
+          "kind": "solid",
+          "color": "rgba(0, 0, 0, 0)",
+          "image": "none",
+          "gradient": null,
+          "notes": []
+        },
+        "border": {
+          "width": "0px 0px 0px 0px",
+          "style": "none none none none",
+          "color": "rgb(0, 0, 0) rgb(0, 0, 0) rgb(0, 0, 0) rgb(0, 0, 0)",
+          "radius": "0px"
+        },
+        "shadow": {
+          "boxShadow": "none"
+        },
+        "childrenSummary": "8 visible children"
+      }
+    ],
+    "buttons": [
+      {
+        "id": "button-1",
+        "label": "Learn more",
+        "sectionId": "section-1",
+        "tagName": "a",
+        "bounds": {
+          "x": 152,
+          "y": 864,
+          "width": 87,
+          "height": 22
+        },
+        "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "fill": "rgba(0, 0, 0, 0)",
+        "typography": {
+          "fontFamily": "system-ui, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "25.6px",
+          "letterSpacing": "normal",
+          "color": "rgb(0, 0, 238)",
+          "textAlign": "center",
+          "textTransform": "none"
+        },
+        "border": {
+          "width": "0px 0px 0px 0px",
+          "style": "none none none none",
+          "color": "rgb(0, 0, 238) rgb(0, 0, 238) rgb(0, 0, 238) rgb(0, 0, 238)",
+          "radius": "0px"
+        },
+        "radius": "0px",
+        "hover": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 238)",
+          "border": "0px none rgb(0, 0, 238)",
+          "boxShadow": "none",
+          "outline": "3px none rgb(0, 0, 238)",
+          "transform": "none"
+        },
+        "focusVisible": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 238)",
+          "border": "0px none rgb(0, 0, 238)",
+          "boxShadow": "none",
+          "outline": "1px auto rgb(16, 16, 16)",
+          "transform": "none"
+        }
+      }
+    ],
+    "pageRules": {
+      "bodyBackground": {
+        "kind": "solid",
+        "color": "rgba(0, 0, 0, 0)",
+        "image": "none",
+        "gradient": null,
+        "notes": []
+      },
+      "defaultFontFamily": "system-ui, sans-serif",
+      "defaultFontSize": "16px",
+      "defaultTextColor": "rgb(0, 0, 0)",
+      "maxContentWidth": "Unavailable",
+      "primaryActionSelector": "button:Learn more"
+    }
+  },
+  "responsiveDiffs": [
+    {
+      "sectionId": "section-1",
+      "changes": [
+        "Width 480px (desktop) → 390px (mobile).",
+        "Height 820px (desktop) → 921px (mobile)."
+      ],
+      "claimedBreakpoint": null
+    }
+  ],
+  "host": {
+    "requestedHostname": "example.com",
+    "finalHostname": "example.com",
+    "redirected": false,
+    "requested": {
+      "hostname": "example.com",
+      "ipv4": [
+        "104.20.23.154",
+        "172.66.147.243"
+      ],
+      "ipv6": [
+        "2606:4700:10::ac42:93f3",
+        "2606:4700:10::6814:179a"
+      ],
+      "lookupAt": "2026-11-30T09:46:41.111Z",
+      "notes": [
+        "Public DNS A/AAAA lookup from the analysis server.",
+        "A CDN address can belong to the edge network rather than the origin host.",
+        "Hosting provider not named — no reliable hostname evidence."
+      ],
+      "hostingHint": null
+    },
+    "final": {
+      "hostname": "example.com",
+      "ipv4": [
+        "104.20.23.154",
+        "172.66.147.243"
+      ],
+      "ipv6": [
+        "2606:4700:10::ac42:93f3",
+        "2606:4700:10::6814:179a"
+      ],
+      "lookupAt": "2026-11-30T09:46:41.111Z",
+      "notes": [
+        "Public DNS A/AAAA lookup from the analysis server.",
+        "A CDN address can belong to the edge network rather than the origin host.",
+        "Hosting provider not named — no reliable hostname evidence."
+      ],
+      "hostingHint": null
+    },
+    "label": "public DNS results"
+  },
+  "warnings": [],
+  "prompt": "# UI implementation prompt\nSource final URL: https://example.com/\nCaptured at: 2026-11-30T09:46:41.139Z\n\n## Page-wide design rules\n- Viewport analyzed: 1440×900.\n- Default font: system-ui, sans-serif at 16px, text color rgb(0, 0, 0).\n- Background: solid fill rgba(0, 0, 0, 0).\n- Max observed content width: 416px.\n- Primary action candidate: button:Learn more.\n\n## Implementation instructions (visual order, desktop 1440×900)\n\n### 1. Content section 1 (content)\nPlace this section at approximately y=0px with width 480px and height 820px.\nContainer width: 416px. Alignment: block; max-width 416px; text-align center; child visually centered.\nUse 1 column(s) with gap normal.\nPadding: 225px 32px 32px 32px. Margin: 0px 480px 0px 480px.\nTypography: system-ui, sans-serif / 16px / weight 400 / line-height 25.6px / color rgb(0, 0, 0).\nForeground: rgb(0, 0, 0). Background: solid fill rgba(0, 0, 0, 0).\nBorder: width 0px 0px 0px 0px, style none none none none, color rgb(0, 0, 0) rgb(0, 0, 0) rgb(0, 0, 0) rgb(0, 0, 0), radius 0px.\nBox shadow: none.\n- Button \"Learn more\": size 87px×22px, padding 0px 0px 0px 0px, fill rgba(0, 0, 0, 0), text 16px/400/rgb(0, 0, 238), border 0px 0px 0px 0px none none none none rgb(0, 0, 238) rgb(0, 0, 238) rgb(0, 0, 238) rgb(0, 0, 238), radius 0px. Measured position: x=677px, y=763px within section \"Content section 1\".\n  Place this control 763px from the section top edge and 197px from the section left edge.\n  Hover state (measured, not activated): background rgba(0, 0, 0, 0), color rgb(0, 0, 238), border 0px none rgb(0, 0, 238), shadow none, outline 3px none rgb(0, 0, 238).\n  Keyboard-focus state (measured, not activated): background rgba(0, 0, 0, 0), color rgb(0, 0, 238), outline 1px auto rgb(16, 16, 16), shadow none.\n\n## Mobile layout changes (390×844 vs 1440×900)\n### Content section 1\n- Width 480px (desktop) → 390px (mobile).\n- Height 820px (desktop) → 921px (mobile).\n- Exact breakpoint: not claimed (no accessible CSS media-rule evidence for a specific value).\n\n## Measured interaction states\nOnly the following hover/focus values were measured without activating controls. Use Unavailable where measurement failed.\n- \"Learn more\": hover=rgba(0, 0, 0, 0); focus=1px auto rgb(16, 16, 16)\n\nImplement from the measured values above. Do not invent spacing, colors, or breakpoints that were not observed."
+}

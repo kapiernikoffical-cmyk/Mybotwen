@@ -1,0 +1,194 @@
+{
+  "ranAt": "2026-11-30T09:46:38.558Z",
+  "base": "http://127.0.0.1:3000",
+  "cases": [
+    {
+      "name": "example.com",
+      "ok": true,
+      "finalUrl": "https://example.com/",
+      "sectionCount": 1,
+      "buttonCount": 1,
+      "sections": [
+        {
+          "id": "section-1",
+          "role": "content",
+          "label": "Content section 1",
+          "bg": "solid:rgba(0, 0, 0, 0)",
+          "size": "480x820"
+        }
+      ],
+      "buttons": [
+        {
+          "label": "Learn more",
+          "fill": "rgba(0, 0, 0, 0)",
+          "radius": "0px",
+          "size": "87x22"
+        }
+      ],
+      "promptHead": "# UI implementation prompt\nSource final URL: https://example.com/\nCaptured at: 2026-11-30T09:46:41.139Z\n\n## Page-wide design rules\n- Viewport analyzed: 1440×900.\n- Default font: system-ui, sans-serif at 16px, text color rgb(0, 0, 0).\n- Background: solid fill rgba(0, 0, 0, 0).\n- Max observed content width: 416px.\n- Primary action candidate: button:Learn more.\n\n## Implementation instructions (visual order, desktop 1440×900)",
+      "promptLen": 2347,
+      "host": {
+        "requested": "example.com",
+        "final": "example.com",
+        "redirected": false,
+        "ipv4": [
+          "104.20.23.154",
+          "172.66.147.243"
+        ],
+        "ipv6": [
+          "2606:4700:10::ac42:93f3",
+          "2606:4700:10::6814:179a"
+        ],
+        "lookupAt": "2026-11-30T09:46:41.111Z",
+        "hostingHint": null
+      },
+      "mobileViewport": {
+        "id": "mobile",
+        "width": 390,
+        "height": 844,
+        "label": "390×844"
+      },
+      "desktopViewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "label": "1440×900"
+      }
+    },
+    {
+      "name": "wikipedia.org",
+      "ok": true,
+      "finalUrl": "https://www.wikipedia.org/",
+      "sectionCount": 5,
+      "buttonCount": 8,
+      "sections": [
+        {
+          "id": "section-1",
+          "role": "content",
+          "label": "Wikipedia The Free Encyclopedia",
+          "bg": "solid:rgba(0, 0, 0, 0)",
+          "size": "1440x578"
+        },
+        {
+          "id": "section-2",
+          "role": "navigation",
+          "label": "Top languages",
+          "bg": "solid:rgba(0, 0, 0, 0)",
+          "size": "546x325"
+        },
+        {
+          "id": "section-3",
+          "role": "form",
+          "label": "Form 3",
+          "bg": "solid:rgba(0, 0, 0, 0)",
+          "size": "540x62"
+        },
+        {
+          "id": "section-4",
+          "role": "footer",
+          "label": "Footer 4",
+          "bg": "solid:rgba(0, 0, 0, 0)",
+          "size": "1440x466"
+        },
+        {
+          "id": "section-5",
+          "role": "navigation",
+          "label": "Other projects",
+          "bg": "solid:rgba(0, 0, 0, 0)",
+          "size": "919x360"
+        }
+      ],
+      "buttons": [
+        {
+          "label": "Search",
+          "fill": "rgb(51, 102, 204)",
+          "radius": "0px 2px 2px 0px",
+          "size": "56x44"
+        },
+        {
+          "label": "Read Wikipedia in your language",
+          "fill": "rgba(0, 0, 0, 0)",
+          "radius": "0px",
+          "size": "1414x36"
+        },
+        {
+          "label": "minimize",
+          "fill": "rgba(0, 0, 0, 0.75)",
+          "radius": "12px 12px 0px 0px",
+          "size": "48x48"
+        },
+        {
+          "label": "$2.75 $5 $10 $20 $30 $50 $100 Other",
+          "fill": "rgba(0, 0, 0, 0)",
+          "radius": "0px",
+          "size": "452x200"
+        },
+        {
+          "label": "How often would you like to donate? One time Give monthly",
+          "fill": "rgb(227, 236, 213)",
+          "radius": "21px",
+          "size": "482x138"
+        }
+      ],
+      "promptHead": "# UI implementation prompt\nSource final URL: https://www.wikipedia.org/\nCaptured at: 2026-11-30T09:46:45.002Z\n\n## Page-wide design rules\n- Viewport analyzed: 1440×900.\n- Default font: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Inter, Helvetica, Arial, sans-serif at 14px, text color rgb(32, 33, 34).\n- Background: solid fill rgb(255, 255, 255).\n- Max observed content width: 919px.\n- Primary action candidate: button:Search.\n\n## Implementation instructions (visual order, desktop 1440×900)",
+      "promptLen": 11651,
+      "host": {
+        "requested": "www.wikipedia.org",
+        "final": "www.wikipedia.org",
+        "redirected": false,
+        "ipv4": [
+          "198.35.26.224"
+        ],
+        "ipv6": [
+          "2620:0:863:ed1a::1"
+        ],
+        "lookupAt": "2026-11-30T09:46:44.964Z",
+        "hostingHint": null
+      },
+      "mobileViewport": {
+        "id": "mobile",
+        "width": 390,
+        "height": 844,
+        "label": "390×844"
+      },
+      "desktopViewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "label": "1440×900"
+      }
+    }
+  ],
+  "comparisons": {
+    "promptsDiffer": true,
+    "sectionMapsDiffer": true,
+    "buttonStylesDiffer": true,
+    "dnsHasIpv4": true,
+    "mobileViewportOk": true,
+    "desktopViewportOk": true
+  },
+  "failures": [
+    {
+      "case": "loopback",
+      "status": 400,
+      "json": {
+        "ok": false,
+        "error": {
+          "code": "BLOCKED_DESTINATION",
+          "message": "Private, loopback, link-local, သို့မဟုတ် metadata IP ကို ပိတ်ထားသည်။"
+        }
+      }
+    },
+    {
+      "case": "file-scheme",
+      "status": 400,
+      "json": {
+        "ok": false,
+        "error": {
+          "code": "INVALID_URL",
+          "message": "Public HTTP နှင့် HTTPS စာမျက်နှာများသာ လက်ခံသည်။"
+        }
+      }
+    }
+  ]
+}
