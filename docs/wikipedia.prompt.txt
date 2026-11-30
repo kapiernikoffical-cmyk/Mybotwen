@@ -1,0 +1,125 @@
+# UI implementation prompt
+Source final URL: https://www.wikipedia.org/
+Captured at: 2026-11-30T09:46:45.002Z
+
+## Page-wide design rules
+- Viewport analyzed: 1440×900.
+- Default font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif at 14px, text color rgb(32, 33, 34).
+- Background: solid fill rgb(255, 255, 255).
+- Max observed content width: 919px.
+- Primary action candidate: button:Search.
+
+## Implementation instructions (visual order, desktop 1440×900)
+
+### 1. Wikipedia The Free Encyclopedia (content)
+Place this section at approximately y=40px with width 1440px and height 578px.
+Container width: 1440px. Alignment: block; child visually centered.
+Use 1 column(s) with gap normal.
+Padding: 0px 12.8px 0px 12.8px. Margin: 0px 0px 0px 0px.
+Typography: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif / 14px / weight 400 / line-height 21px / color rgb(32, 33, 34).
+Foreground: rgb(32, 33, 34). Background: solid fill rgba(0, 0, 0, 0).
+Border: width 0px 0px 0px 0px, style none none none none, color rgb(32, 33, 34) rgb(32, 33, 34) rgb(32, 33, 34) rgb(32, 33, 34), radius 0px.
+Box shadow: none.
+- Button "Search": size 56px×44px, padding 8px 16px 8px 16px, fill rgb(51, 102, 204), text 16px/700/rgb(255, 255, 255), border 1px 1px 1px 1px solid solid solid solid rgb(51, 102, 204) rgb(51, 102, 204) rgb(51, 102, 204) rgb(51, 102, 204), radius 0px 2px 2px 0px. Measured position: x=889px, y=472px within section "Wikipedia The Free Encyclopedia".
+  Place this control 432px from the section top edge and 889px from the section left edge.
+  Hover state (measured, not activated): background rgb(51, 102, 204), color rgb(255, 255, 255), border 1px solid rgb(51, 102, 204), shadow none, outline 3px none rgb(255, 255, 255).
+  Keyboard-focus state (measured, not activated): background rgb(50, 98, 196), color rgb(213, 213, 213), outline 1px solid rgba(0, 0, 0, 0), shadow rgba(0, 0, 0, 0) 0px 0px 0px 0px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px inset.
+- Button "Read Wikipedia in your language": size 1414px×36px, padding 0px 0px 0px 0px, fill rgba(0, 0, 0, 0), text 14px/400/rgb(32, 33, 34), border 0px 0px 0px 0px none none none none rgb(32, 33, 34) rgb(32, 33, 34) rgb(32, 33, 34) rgb(32, 33, 34), radius 0px. Measured position: x=13px, y=548px within section "Wikipedia The Free Encyclopedia".
+  Place this control 508px from the section top edge and 13px from the section left edge.
+  Hover state (measured, not activated): background rgba(0, 0, 0, 0), color rgb(32, 33, 34), border 0px none rgb(32, 33, 34), shadow none, outline 3px none rgb(32, 33, 34).
+  Keyboard-focus state (measured, not activated): background rgba(0, 0, 0, 0), color rgb(32, 33, 34), outline 3px none rgb(32, 33, 34), shadow none.
+- Button "minimize": size 48px×48px, padding 6px 12px 6px 12px, fill rgba(0, 0, 0, 0.75), text 16px/700/rgb(255, 255, 255), border 2px 2px 2px 2px outset outset outset outset rgb(0, 0, 0) rgb(0, 0, 0) rgb(0, 0, 0) rgb(0, 0, 0), radius 12px 12px 0px 0px. Measured position: x=1371px, y=113px within section "Wikipedia The Free Encyclopedia".
+  Place this control 73px from the section top edge and 1371px from the section left edge.
+  Hover state (measured, not activated): background rgba(0, 0, 0, 0.75), color rgb(255, 255, 255), border 2px outset rgb(0, 0, 0), shadow none, outline 3px none rgb(255, 255, 255).
+  Keyboard-focus state (measured, not activated): background rgba(0, 0, 0, 0.75), color rgb(255, 255, 255), outline 1px auto rgb(16, 16, 16), shadow none.
+- Button "$2.75 $5 $10 $20 $30 $50 $100 Other": size 452px×200px, padding 18px 0px 10px 0px, fill rgba(0, 0, 0, 0), text 14px/400/rgb(32, 33, 34), border 0px 0px 0px 0px none none none none rgb(32, 33, 34) rgb(32, 33, 34) rgb(32, 33, 34) rgb(32, 33, 34), radius 0px. Measured position: x=954px, y=919px within section "Wikipedia The Free Encyclopedia".
+  Hover state (measured, not activated): background rgba(0, 0, 0, 0), color rgb(32, 33, 34), border 0px none rgb(32, 33, 34), shadow none, outline 3px none rgb(32, 33, 34).
+  Keyboard-focus state (measured, not activated): background rgba(0, 0, 0, 0), color rgb(32, 33, 34), outline 3px none rgb(32, 33, 34), shadow none.
+- Button "How often would you like to donate? One time Give monthly": size 482px×138px, padding 15px 15px 15px 15px, fill rgb(227, 236, 213), text 14px/400/rgb(32, 33, 34), border 0px 0px 0px 0px none none none none rgb(32, 33, 34) rgb(32, 33, 34) rgb(32, 33, 34) rgb(32, 33, 34), radius 21px. Measured position: x=939px, y=1144px within section "Wikipedia The Free Encyclopedia".
+  Hover state (measured, not activated): background rgb(227, 236, 213), color rgb(32, 33, 34), border 0px none rgb(32, 33, 34), shadow none, outline 3px none rgb(32, 33, 34).
+  Keyboard-focus state (measured, not activated): background rgb(227, 236, 213), color rgb(32, 33, 34), outline 3px none rgb(32, 33, 34), shadow none.
+- Button "Donate now": size 482px×54px, padding 5px 6px 5px 6px, fill rgb(248, 249, 250), text 14px/700/rgb(162, 169, 177), border 1px 1px 1px 1px solid solid solid solid rgb(162, 169, 177) rgb(162, 169, 177) rgb(162, 169, 177) rgb(162, 169, 177), radius 10px. Measured position: x=939px, y=1292px within section "Wikipedia The Free Encyclopedia".
+  Hover state (measured, not activated): background rgb(248, 249, 250), color rgb(162, 169, 177), border 1px solid rgb(162, 169, 177), shadow none, outline 0px none rgb(162, 169, 177).
+  Keyboard-focus state (measured, not activated): background rgb(248, 249, 250), color rgb(162, 169, 177), outline 0px solid rgb(162, 169, 177), shadow rgba(0, 0, 0, 0) 0px 0px 0px 0px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px inset.
+- Button "Collapse": size 82px×54px, padding 1px 6px 1px 6px, fill rgba(0, 0, 0, 0), text 14px/700/rgb(0, 0, 0), border 0px 0px 0px 0px none none none none rgb(0, 0, 0) rgb(0, 0, 0) rgb(0, 0, 0) rgb(0, 0, 0), radius 0px. Measured position: x=1139px, y=1608px within section "Wikipedia The Free Encyclopedia".
+  Hover state (measured, not activated): background rgba(0, 0, 0, 0), color rgb(0, 0, 0), border 0px none rgb(0, 0, 0), shadow none, outline 3px none rgb(0, 0, 0).
+  Keyboard-focus state (measured, not activated): background rgba(0, 0, 0, 0), color rgb(0, 0, 0), outline 1px auto rgb(16, 16, 16), shadow none.
+- Button "Donate now": size 240px×42px, padding 10px 15px 10px 15px, fill rgb(51, 102, 204), text 20px/700/rgb(255, 255, 255), border 1px 1px 1px 1px solid solid solid solid rgb(51, 102, 204) rgb(51, 102, 204) rgb(51, 102, 204) rgb(51, 102, 204), radius 2px. Measured position: x=1180px, y=955px within section "Wikipedia The Free Encyclopedia".
+  Hover state (measured, not activated): background rgb(51, 102, 204), color rgb(255, 255, 255), border 1px solid rgb(51, 102, 204), shadow none, outline 0px none rgb(255, 255, 255).
+  Keyboard-focus state (measured, not activated): background rgb(51, 102, 204), color rgb(255, 255, 255), outline 1px solid rgb(51, 102, 204), shadow rgb(51, 102, 204) 0px 0px 0px 1px inset, rgb(255, 255, 255) 0px 0px 0px 2px inset.
+
+### 2. Top languages (navigation)
+Place this section at approximately y=138px with width 546px and height 325px.
+Container width: 100px. Alignment: block; max-width 100%; text-align center.
+Use 2 column(s) with gap normal.
+Padding: 0px 0px 0px 0px. Margin: 0px 434.203px 0px 434.203px.
+Typography: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif / 14px / weight 400 / line-height 21px / color rgb(32, 33, 34).
+Foreground: rgb(32, 33, 34). Background: solid fill rgba(0, 0, 0, 0).
+Border: width 0px 0px 0px 0px, style none none none none, color rgb(32, 33, 34) rgb(32, 33, 34) rgb(32, 33, 34) rgb(32, 33, 34), radius 0px.
+Box shadow: none.
+Repeated component note: Repeated pattern ×2.
+
+### 3. Form 3 (form)
+Place this section at approximately y=467px with width 540px and height 62px.
+Container width: 540px. Alignment: block; text-align center; child start-aligned.
+Use 1 column(s) with gap normal.
+Padding: 0px 0px 0px 0px. Margin: 0px 0px 0px 0px.
+Typography: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif / 14px / weight 400 / line-height 21px / color rgb(32, 33, 34).
+Foreground: rgb(32, 33, 34). Background: solid fill rgba(0, 0, 0, 0).
+Border: width 0px 0px 0px 0px, style none none none none, color rgb(32, 33, 34) rgb(32, 33, 34) rgb(32, 33, 34) rgb(32, 33, 34), radius 0px.
+Box shadow: none.
+
+### 4. Footer 4 (footer)
+Place this section at approximately y=620px with width 1440px and height 466px.
+Container width: 100px. Alignment: block; max-width 100%.
+Use 2 column(s) with gap normal.
+Padding: 41.6px 12.8px 0px 12.8px. Margin: 0px 0px 0px 0px.
+Typography: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif / 13px / weight 400 / line-height 19.5px / color rgb(32, 33, 34).
+Foreground: rgb(32, 33, 34). Background: solid fill rgba(0, 0, 0, 0).
+Border: width 0px 0px 0px 0px, style none none none none, color rgb(32, 33, 34) rgb(32, 33, 34) rgb(32, 33, 34) rgb(32, 33, 34), radius 0px.
+Box shadow: none.
+
+### 5. Other projects (navigation)
+Place this section at approximately y=662px with width 919px and height 360px.
+Container width: 919px. Alignment: inline-block; child start-aligned.
+Use 3 column(s) with gap normal.
+Padding: 0px 0px 0px 0px. Margin: 0px 0px 0px 0px.
+Typography: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif / 13px / weight 400 / line-height 19.5px / color rgb(32, 33, 34).
+Foreground: rgb(32, 33, 34). Background: solid fill rgba(0, 0, 0, 0).
+Border: width 0px 0px 0px 0px, style none none none none, color rgb(32, 33, 34) rgb(32, 33, 34) rgb(32, 33, 34) rgb(32, 33, 34), radius 0px.
+Box shadow: none.
+Repeated component note: Repeated pattern ×2.
+
+## Mobile layout changes (390×844 vs 1440×900)
+### Top languages
+- Width 546px (desktop) → 364px (mobile).
+- Columns 2 → 3.
+- Font size 14px → 13px.
+- Exact breakpoint: not claimed (no accessible CSS media-rule evidence for a specific value).
+### Form 3
+- Width 540px (desktop) → 390px (mobile).
+- Exact breakpoint: not claimed (no accessible CSS media-rule evidence for a specific value).
+### Footer 4
+- Width 1440px (desktop) → 390px (mobile).
+- Height 466px (desktop) → 1021px (mobile).
+- Columns 2 → 1.
+- Horizontal padding 12.8/12.8px → 6.4/6.4px.
+- Exact breakpoint: not claimed (no accessible CSS media-rule evidence for a specific value).
+### Other projects
+- Width 919px (desktop) → 377px (mobile).
+- Height 360px (desktop) → 540px (mobile).
+- Columns 3 → 2.
+- Exact breakpoint: not claimed (no accessible CSS media-rule evidence for a specific value).
+
+## Measured interaction states
+Only the following hover/focus values were measured without activating controls. Use Unavailable where measurement failed.
+- "Search": hover=rgb(51, 102, 204); focus=1px solid rgba(0, 0, 0, 0)
+- "Read Wikipedia in your language": hover=rgba(0, 0, 0, 0); focus=3px none rgb(32, 33, 34)
+- "minimize": hover=rgba(0, 0, 0, 0.75); focus=1px auto rgb(16, 16, 16)
+- "$2.75 $5 $10 $20 $30 $50 $100 Other": hover=rgba(0, 0, 0, 0); focus=3px none rgb(32, 33, 34)
+- "How often would you like to donate? One time Give monthly": hover=rgb(227, 236, 213); focus=3px none rgb(32, 33, 34)
+- "Donate now": hover=rgb(248, 249, 250); focus=0px solid rgb(162, 169, 177)
+- "Collapse": hover=rgba(0, 0, 0, 0); focus=1px auto rgb(16, 16, 16)
+- "Donate now": hover=rgb(51, 102, 204); focus=1px solid rgb(51, 102, 204)
+
+Implement from the measured values above. Do not invent spacing, colors, or breakpoints that were not observed.
