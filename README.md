@@ -43,6 +43,16 @@ npm run build
 npm start
 ```
 
+### Deploy on Vercel (public)
+
+1. Open [https://vercel.com/new](https://vercel.com/new)
+2. Import GitHub repo `kapiernikoffical-cmyk/Mybotwen`
+3. Set **Production Branch** to `cursor/vercel-deploy-48a6` (or merge to `main` first)
+4. Framework: Next.js (auto-detected)
+5. Click **Deploy**
+
+The analyze API uses `@sparticuz/chromium` on Vercel (serverless). Local/dev still uses Playwright’s Chromium. Hobby plans may time out on heavy pages — Pro / higher `maxDuration` is more reliable.
+
 ## Usage
 
 1. Enter a public `http://` or `https://` URL in the hero field.

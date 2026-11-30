@@ -1,4 +1,4 @@
-import { chromium, type Browser, type BrowserContext, type Page, type Route } from "playwright";
+import type { Browser, BrowserContext, Page, Route } from "playwright-core";
 import { assertPublicHttpUrl, isBlockedIp, isBlockedUrlString, resolveAndAssertPublicHost } from "../ssrf";
 import { buildHostInfo } from "../dns";
 import { getExtractFunction } from "./extract-script";
@@ -10,10 +10,34 @@ const ANALYSIS_BUDGET_MS = 90_000;
 const MAX_BYTES = 40 * 1024 * 1024; // 40MB resource budget across requests
 const FONT_WAIT_MS = 8_000;
 
+/** True only inside the Vercel/AWS Lambda runtime — not when `vercel env pull` sets VERCEL=1 locally. */
+function isServerlessRuntime(): boolean {
+  return Boolean(process.env.AWS_LAMBDA_FUNCTION_NAME || process.env.LAMBDA_TASK_ROOT);
+}
+
 let browserPromise: Promise<Browser> | null = null;
 
 async function getBrowser(): Promise<Browser> {
+  if (isServerlessRuntime()) {
+    // Fresh browser per warm path on Lambda; do not reuse a dead process across freezes.
+    const [{ default: serverlessChromium }, { chromium }] = await Promise.all([
+      import("@sparticuz/chromium"),
+      import("playwright-core"),
+    ]);
+    const executablePath = await serverlessChromium.executablePath();
+    if (!executablePath) {
+      throw Object.assign(new Error("Serverless Chromium unpack မအောင်မြင်ပါ။"), {
+        code: "RENDER_FAILED" as const,
+      });
+    }
+    return chromium.launch({
+      args: [...serverlessChromium.args, "--disable-dev-shm-usage"],
+      executablePath,
+    });
+  }
+
   if (!browserPromise) {
+    const { chromium } = await import("playwright");
     browserPromise = chromium.launch({
       headless: true,
       args: [
@@ -356,6 +380,7 @@ export async function analyzeUrl(rawUrl: string): Promise<AnalysisResult> {
   }
 
   const browser = await getBrowser();
+  const closeBrowserAfter = isServerlessRuntime();
   const context = await browser.newContext({
     userAgent:
       "SxlabauraAnalyzer/1.0 (+https://localhost; public-page UI analysis; Playwright)",
@@ -433,6 +458,9 @@ export async function analyzeUrl(rawUrl: string): Promise<AnalysisResult> {
     };
   } finally {
     await context.close().catch(() => undefined);
+    if (closeBrowserAfter) {
+      await browser.close().catch(() => undefined);
+    }
   }
 }
 
