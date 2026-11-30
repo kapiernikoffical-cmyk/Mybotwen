@@ -12,10 +12,13 @@ import {
   type ViewportCapture,
 } from "../types";
 
-const NAV_TIMEOUT_MS = 25_000;
-const ANALYSIS_BUDGET_MS = 90_000;
+const NAV_TIMEOUT_MS = 20_000;
+const ANALYSIS_BUDGET_MS = 55_000;
 const MAX_BYTES = 40 * 1024 * 1024;
-const FONT_WAIT_MS = 8_000;
+const FONT_WAIT_MS = 3_000;
+
+/** Hostname → allow/deny cache for the outbound SSRF guard (avoids DNS-per-asset timeouts). */
+const hostAllowCache = new Map<string, boolean>();
 
 /**
  * Prefer Lambda signals. VERCEL_REGION is set in Vercel functions
@@ -80,10 +83,25 @@ async function assertUrlAllowed(url: string): Promise<URL> {
   return parsed;
 }
 
+async function hostIsAllowed(hostname: string): Promise<boolean> {
+  const key = hostname.toLowerCase();
+  const cached = hostAllowCache.get(key);
+  if (cached !== undefined) return cached;
+  try {
+    await resolveAndAssertPublicHost(key);
+    hostAllowCache.set(key, true);
+    return true;
+  } catch {
+    hostAllowCache.set(key, false);
+    return false;
+  }
+}
+
 async function installNetworkGuard(context: BrowserContext, bytesRef: { used: number }): Promise<void> {
   await context.route("**/*", async (route: Route) => {
     const req = route.request();
     const url = req.url();
+    const resourceType = req.resourceType();
 
     if (url.startsWith("data:") || url.startsWith("blob:")) {
       return route.continue();
@@ -93,13 +111,15 @@ async function installNetworkGuard(context: BrowserContext, bytesRef: { used: nu
       return route.abort("blockedbyclient");
     }
 
+    // On serverless, skip media/fonts to stay under time limits (keep CSS/images for layout).
+    if (isServerlessRuntime() && (resourceType === "media" || resourceType === "font")) {
+      return route.abort("blockedbyclient");
+    }
+
     try {
       const hostname = new URL(url).hostname;
-      const resolved = await resolveAndAssertPublicHost(hostname);
-      for (const ip of [...resolved.ipv4, ...resolved.ipv6]) {
-        if (isBlockedIp(ip)) {
-          return route.abort("blockedbyclient");
-        }
+      if (!(await hostIsAllowed(hostname))) {
+        return route.abort("blockedbyclient");
       }
     } catch {
       return route.abort("blockedbyclient");
@@ -139,11 +159,13 @@ async function waitForFontsAndSettle(page: Page): Promise<void> {
   }
 
   try {
-    await page.waitForLoadState("networkidle", { timeout: 5_000 });
+    await page.waitForLoadState("networkidle", {
+      timeout: isServerlessRuntime() ? 2_500 : 5_000,
+    });
   } catch {
     // ignore
   }
-  await page.waitForTimeout(400);
+  await page.waitForTimeout(isServerlessRuntime() ? 150 : 400);
 }
 
 async function captureButtonStates(
@@ -338,7 +360,14 @@ async function analyzeViewport(
     );
   }
 
-  const states = await captureButtonStates(page, extracted.buttonPaths || []);
+  // Hover/focus probing is expensive; skip on serverless time budgets.
+  const paths = extracted.buttonPaths || [];
+  const states = isServerlessRuntime()
+    ? paths.map(() => ({
+        hover: "Unavailable" as const,
+        focusVisible: "Unavailable" as const,
+      }))
+    : await captureButtonStates(page, paths);
   const buttons = extracted.buttons.map((b, i) => ({
     ...b,
     hover: states[i]?.hover ?? ("Unavailable" as const),
