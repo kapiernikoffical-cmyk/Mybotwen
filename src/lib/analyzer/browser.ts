@@ -10,20 +10,27 @@ const ANALYSIS_BUDGET_MS = 90_000;
 const MAX_BYTES = 40 * 1024 * 1024; // 40MB resource budget across requests
 const FONT_WAIT_MS = 8_000;
 
-/** True only inside the Vercel/AWS Lambda runtime — not when `vercel env pull` sets VERCEL=1 locally. */
+/**
+ * Prefer Lambda signals. Also treat VERCEL_REGION as serverless (set in Vercel
+ * functions, not by a typical local `vercel env pull`).
+ */
 function isServerlessRuntime(): boolean {
-  return Boolean(process.env.AWS_LAMBDA_FUNCTION_NAME || process.env.LAMBDA_TASK_ROOT);
+  if (process.env.SXL_BROWSER === "serverless") return true;
+  if (process.env.SXL_BROWSER === "local") return false;
+  return Boolean(
+    process.env.AWS_LAMBDA_FUNCTION_NAME ||
+      process.env.LAMBDA_TASK_ROOT ||
+      process.env.VERCEL_REGION,
+  );
 }
 
 let browserPromise: Promise<Browser> | null = null;
 
 async function getBrowser(): Promise<Browser> {
+  const { chromium } = await import("playwright-core");
+
   if (isServerlessRuntime()) {
-    // Fresh browser per warm path on Lambda; do not reuse a dead process across freezes.
-    const [{ default: serverlessChromium }, { chromium }] = await Promise.all([
-      import("@sparticuz/chromium"),
-      import("playwright-core"),
-    ]);
+    const { default: serverlessChromium } = await import("@sparticuz/chromium");
     const executablePath = await serverlessChromium.executablePath();
     if (!executablePath) {
       throw Object.assign(new Error("Serverless Chromium unpack မအောင်မြင်ပါ။"), {
@@ -31,15 +38,23 @@ async function getBrowser(): Promise<Browser> {
       });
     }
     return chromium.launch({
-      args: [...serverlessChromium.args, "--disable-dev-shm-usage"],
+      args: [...serverlessChromium.args, "--disable-dev-shm-usage", "--single-process"],
       executablePath,
     });
   }
 
   if (!browserPromise) {
-    const { chromium } = await import("playwright");
+    // Prefer Playwright-managed Chromium when the full package is available.
+    let executablePath: string | undefined;
+    try {
+      const pw = await import("playwright");
+      executablePath = pw.chromium.executablePath();
+    } catch {
+      executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined;
+    }
     browserPromise = chromium.launch({
       headless: true,
+      executablePath,
       args: [
         "--disable-dev-shm-usage",
         "--no-sandbox",
@@ -337,10 +352,11 @@ async function analyzeViewport(
     focusVisible: states[i]?.focusVisible ?? ("Unavailable" as const),
   }));
 
+  // Prefer full-page locally; on serverless use viewport capture to limit memory/payload.
   const screenshot = await page.screenshot({
     type: "jpeg",
-    quality: 62,
-    fullPage: true,
+    quality: isServerlessRuntime() ? 45 : 62,
+    fullPage: !isServerlessRuntime(),
   });
 
   await page.close().catch(() => undefined);

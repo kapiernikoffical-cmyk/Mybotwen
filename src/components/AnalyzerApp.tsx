@@ -24,7 +24,23 @@ export function AnalyzerApp() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ url }),
       });
-      const data = (await res.json()) as AnalysisResult;
+      const raw = await res.text();
+      let data: AnalysisResult | null = null;
+      if (raw.trim()) {
+        try {
+          data = JSON.parse(raw) as AnalysisResult;
+        } catch {
+          setError(
+            `Server က JSON မပြန်ပါ (HTTP ${res.status})။ Vercel function crash/timeout ဖြစ်နိုင်သည်။`,
+          );
+          return;
+        }
+      } else {
+        setError(
+          `Server က အလွတ် response ပြန်သည် (HTTP ${res.status})။ Analyze API crash ဖြစ်နေသည် — Vercel တွင် Chromium deploy ပြန်တင်ရန် လိုနိုင်သည်။`,
+        );
+        return;
+      }
       if (!data.ok) {
         setError(`${data.error.message}${data.error.details ? ` — ${data.error.details}` : ""}`);
         return;
