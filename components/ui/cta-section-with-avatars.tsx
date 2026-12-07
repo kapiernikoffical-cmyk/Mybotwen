@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { Send, Star } from "lucide-react";
 import { AvatarGroup } from "@/components/ui/cta-section-with-avatars-utils/avatar-group";
+import { useLanguage } from "@/components/language";
 import { StripeButton } from "@/components/ui/stripe-button";
 
 interface Avatar {
@@ -42,26 +43,34 @@ const StarRating = ({ count = 5 }: { count?: number }) => (
 );
 
 export default function CTASectionwithAvatars({
-  title = "စိတ်ကူးကို system တစ်ခုအဖြစ် ပြောင်းမယ်။",
-  description = "Telegram မှာ လက်ရှိ workflow ကို ရိုးရိုးပြောပြပါ။ ဘာတည်ဆောက်သင့်လဲ၊ ဘယ်လိုစရမလဲ ဆွေးနွေးမယ်။",
+  title,
+  description,
   avatars = defaultAvatars,
   className,
-  buttonLabel = "Message @SilverXMM",
+  buttonLabel,
   trustLabel = "silverxmdev@gmail.com",
   href = "https://t.me/SilverXMM",
 }: CTASectionwithAvatarsProps) {
+  const { lang, t } = useLanguage();
+  const mm = lang === "my";
+  const heading = title ?? t.cta.title;
+  const body = description ?? t.cta.description;
+  const label = buttonLabel ?? t.cta.button;
+
   return (
-    <section id="contact" className={cn("relative w-full scroll-mt-28 overflow-hidden bg-background py-24", className)}>
+    <section id="contact" className={cn("relative w-full scroll-mt-28 overflow-hidden bg-transparent py-24", className)}>
       <div className="mx-auto flex max-w-lg flex-col items-center gap-8 px-6 text-center">
         <motion.h2
-          lang="my"
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.45, ease: "easeOut" }}
-          className="mm relative z-10 text-3xl font-bold text-zinc-100 md:text-4xl lg:text-5xl"
+          className={cn(
+            "relative z-10 text-3xl font-bold text-zinc-100 md:text-4xl lg:text-5xl",
+            mm && "mm",
+          )}
         >
-          {title}
+          {heading}
         </motion.h2>
 
         <motion.p
@@ -69,9 +78,9 @@ export default function CTASectionwithAvatars({
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.4 }}
-          className="relative z-10 text-base text-zinc-400"
+          className={cn("relative z-10 text-base text-zinc-400", mm && "mm")}
         >
-          {description}
+          {body}
         </motion.p>
 
         <motion.div
@@ -106,7 +115,7 @@ export default function CTASectionwithAvatars({
             }
           >
             <span className="flex items-center gap-2">
-              {buttonLabel}
+              {label}
               <Send className="h-4 w-4" />
             </span>
           </StripeButton>

@@ -1,8 +1,15 @@
+"use client";
+
+import { useLanguage } from "@/components/language";
 import { Separator } from "@/components/ui/separator";
+import { cn } from "@/lib/utils";
 
 const VerticalDemo = () => {
+  const { lang, t } = useLanguage();
+  const mm = lang === "my";
+
   return (
-    <section className="bg-background px-6 py-20">
+    <section className="bg-transparent px-6 py-20">
       <div className="mx-auto flex max-w-3xl flex-col items-center gap-8 text-center">
         <p className="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
           SILVERXM
@@ -29,9 +36,7 @@ const VerticalDemo = () => {
             </span>
           </div>
         </div>
-        <p lang="my" className="mm max-w-md text-sm text-muted-foreground">
-          တစ်နေရာတည်း ဆက်သွယ်တယ်။ Source code က မင်းပိုင်။ မြန်မာ၊ အင်္ဂလိပ် နှစ်ဘာသာ။
-        </p>
+        <p className={cn("max-w-md text-sm text-muted-foreground", mm && "mm")}>{t.stats}</p>
       </div>
     </section>
   );

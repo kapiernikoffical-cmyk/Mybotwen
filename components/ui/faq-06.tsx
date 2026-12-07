@@ -10,37 +10,8 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { useLanguage } from "@/components/language";
 import { Badge } from "@/components/ui/badge";
-
-const HEADLINE = "မေးလေ့ရှိတာတွေ";
-
-const FAQS: readonly { id: string; q: string; a: string }[] = [
-  {
-    id: "item-1",
-    q: "Project တစ်ခု ဘယ်လောက်ကြာပါသလဲ?",
-    a: "Function နဲ့ scope ပေါ်မူတည်တယ်။ Discovery ပြီးရင် အဆင့်လိုက် timeline ပေးတယ်။ It depends on scope. After discovery you get a stage-by-stage timeline.",
-  },
-  {
-    id: "item-2",
-    q: "Source code ရပါသလား?",
-    a: "ရတယ်။ Project ပြီးရင် source နဲ့ လိုအပ်တဲ့ မှတ်တမ်းကို လွှဲပေးတယ်။ Yes. The source and the notes you need are handed over at completion.",
-  },
-  {
-    id: "item-3",
-    q: "ဈေးနှုန်း ဘယ်လိုသတ်မှတ်ပါသလဲ?",
-    a: "Function၊ ချိတ်ဆက်ရမယ့် service နဲ့ အလုပ်ပမာဏပေါ် အခြေခံတယ်။ စတင်မလုပ်ခင် quote ကို အတည်ပြုတယ်။ Pricing follows features, integrations, and workload, and is agreed first.",
-  },
-  {
-    id: "item-4",
-    q: "ရှိပြီးသား system ကို ပြင်ပေးနိုင်ပါသလား?",
-    a: "စစ်ဆေးပြီး ပြင်ခြင်း၊ feature ထည့်ခြင်း၊ သို့မဟုတ် ပြန်တည်ဆောက်ဖို့ အကြံပေးနိုင်တယ်။ After a review: repair it, add to it, or recommend a rebuild.",
-  },
-  {
-    id: "item-5",
-    q: "ဘယ်လို ဆက်သွယ်ရမလဲ?",
-    a: "Telegram @SilverXMM၊ TikTok @delsovibe၊ X @Silverxwkia၊ သို့မဟုတ် silverxmdev@gmail.com။",
-  },
-];
 
 const EASE = "easeOut" as const;
 
@@ -77,9 +48,8 @@ const FaqTitle = ({ children, className, ...props }: FaqTitleProps) => {
   return (
     <h2
       data-slot="faq-title"
-      lang="my"
       className={cn(
-        "mm mx-auto max-w-3xl text-4xl font-medium text-foreground sm:text-5xl",
+        "mx-auto max-w-3xl text-4xl font-medium text-foreground sm:text-5xl",
         className,
       )}
       {...props}
@@ -133,15 +103,16 @@ const FaqCard = ({ index = 0, className, ...props }: FaqCardProps) => {
 };
 
 const Faq06 = () => {
+  const { lang, t } = useLanguage();
+  const mm = lang === "my";
+
   return (
-    <section id="faq" data-slot="faq" className="scroll-mt-28 bg-background py-16 md:py-24">
+    <section id="faq" data-slot="faq" className="scroll-mt-28 bg-transparent py-16 md:py-24">
       <div className="mx-auto w-full max-w-3xl px-6">
         <div className="mb-10 flex flex-col items-center gap-5 text-center">
-          <FaqBadge>FAQ</FaqBadge>
-          <FaqTitle>{HEADLINE}</FaqTitle>
-          <FaqDescription>
-            Common questions before a project starts. Still stuck? Message @SilverXMM.
-          </FaqDescription>
+          <FaqBadge>{t.faq.badge}</FaqBadge>
+          <FaqTitle className={mm ? "mm" : undefined}>{t.faq.title}</FaqTitle>
+          <FaqDescription className={mm ? "mm" : undefined}>{t.faq.lead}</FaqDescription>
         </div>
 
         <Accordion
@@ -150,12 +121,19 @@ const Faq06 = () => {
           data-slot="faq-list"
           className="flex flex-col gap-3"
         >
-          {FAQS.map((item, i) => (
+          {t.faq.items.map((item, i) => (
             <FaqCard key={item.id} value={item.id} index={i}>
-              <AccordionTrigger className="mm gap-6 py-4 text-start text-base font-medium text-foreground hover:no-underline md:text-lg">
+              <AccordionTrigger
+                className={cn(
+                  "gap-6 py-4 text-start text-base font-medium text-foreground hover:no-underline md:text-lg",
+                  mm && "mm",
+                )}
+              >
                 {item.q}
               </AccordionTrigger>
-              <AccordionContent className="mm pb-5 text-base text-muted-foreground">
+              <AccordionContent
+                className={cn("pb-5 text-base text-muted-foreground", mm && "mm")}
+              >
                 {item.a}
               </AccordionContent>
             </FaqCard>

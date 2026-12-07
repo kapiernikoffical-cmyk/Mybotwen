@@ -11,6 +11,7 @@ import {
   ThumbsUp,
 } from "lucide-react";
 
+import { useLanguage } from "@/components/language";
 import { cn } from "@/lib/utils";
 import { CopyButton } from "@/components/ui/message-thread-utils/copy-button";
 import { Button } from "@/components/ui/message-thread-utils/button";
@@ -635,17 +636,6 @@ export {
   useMessageThread,
 };
 
-const FIRST_ANSWER = [
-  "အော်ဒါကို Telegram ထဲကနေ လက်ခံ၊ စာရင်းသွင်း၊ admin ကို အကြောင်းကြားတဲ့ bot အဖြစ် စတည်ဆောက်လို့ရတယ်။",
-  "We'll map who takes the order, how payment is confirmed, and what the admin needs to see. You keep the source when it's done.",
-];
-
-const STREAMED_ANSWER = [
-  "Yes. Before launch I review auth, admin access, and how payment messages are handled.",
-  "Then you get the source, a short handover, and a direct line if something needs a fix.",
-  "Message @SilverXMM and tell me the workflow you have today.",
-].join("\n\n");
-
 const ENTER =
   "animate-in fade-in slide-in-from-bottom-2 duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] fill-mode-both motion-reduce:animate-none";
 const SWAP =
@@ -693,6 +683,8 @@ interface StreamedMessageProps {
 }
 
 const StreamedMessage = ({ text, onReplay }: StreamedMessageProps) => {
+  const { lang } = useLanguage();
+  const mm = lang === "my";
   const tokens = text.match(/\S+\s*/g) ?? [];
   const [count, setCount] = React.useState(0);
   const done = count >= tokens.length;
@@ -724,7 +716,7 @@ const StreamedMessage = ({ text, onReplay }: StreamedMessageProps) => {
         ) : (
           <MessageContent aria-busy={!done} className={SWAP}>
             {paragraphs.map((paragraph, i) => (
-              <p key={i}>
+              <p key={i} className={mm ? "mm" : undefined}>
                 {paragraph}
                 {!done && i === paragraphs.length - 1 ? (
                   <MessageStreamingCursor />
@@ -747,6 +739,8 @@ const StreamedMessage = ({ text, onReplay }: StreamedMessageProps) => {
 };
 
 const MessageThreadBlock = () => {
+  const { lang, t } = useLanguage();
+  const mm = lang === "my";
   const [run, setRun] = React.useState(0);
   const replay = () => setRun((r) => r + 1);
 
@@ -754,7 +748,7 @@ const MessageThreadBlock = () => {
     <section
       id="chat"
       data-slot="message-thread-block"
-      className="scroll-mt-28 flex w-full justify-center bg-background px-4 py-16 pb-28 sm:px-6 sm:py-24"
+      className="scroll-mt-28 flex w-full justify-center bg-transparent px-4 py-16 pb-28 sm:px-6 sm:py-24"
     >
       <div
         className={cn(
@@ -764,27 +758,27 @@ const MessageThreadBlock = () => {
       >
         <div className="flex items-center justify-between gap-3 border-b border-border bg-card px-4 py-2">
           <span className="flex flex-wrap items-center gap-x-3 text-xs text-muted-foreground uppercase">
-            <span>Order bot</span>
+            <span>{t.chat.label}</span>
             <span>SILVERXM</span>
           </span>
-          <Button variant="outline" size="xs" onClick={replay}>
+          <Button variant="outline" size="xs" onClick={replay} className={mm ? "mm" : undefined}>
             <RefreshCw aria-hidden />
-            Replay
+            {t.chat.replay}
           </Button>
         </div>
 
         <MessageThread className="h-[420px] sm:h-[520px]">
           <Message role="system">
             <MessageBody>
-              <MessageContent>Conversation with SILVERXM</MessageContent>
+              <MessageContent className={mm ? "mm" : undefined}>{t.chat.system}</MessageContent>
             </MessageBody>
           </Message>
 
           <Message role="user">
             <MessageAvatar>U</MessageAvatar>
             <MessageBody>
-              <MessageContent>
-                Telegram bot တစ်ခု လိုချင်တယ်။ အော်ဒါတွေ အလိုအလျောက် စီမံချင်တယ်။
+              <MessageContent className={mm ? "mm" : undefined}>
+                {t.chat.user1}
               </MessageContent>
               <MessageTimestamp dateTime="2026-12-07T16:21:00+06:30">
                 4:21 PM
@@ -798,11 +792,7 @@ const MessageThreadBlock = () => {
             </MessageAvatar>
             <MessageBody className="gap-2">
               <MessageReasoning duration={4}>
-                <p>
-                  Start from the shop&apos;s real order path: who receives it,
-                  how payment is confirmed, and what the admin must see. Don&apos;t
-                  invent a dashboard they won&apos;t use.
-                </p>
+                <p className={mm ? "mm" : undefined}>{t.chat.reason}</p>
               </MessageReasoning>
               <MessageToolCall
                 name="map_workflow"
@@ -819,8 +809,8 @@ const MessageThreadBlock = () => {
                 }}
               />
               <MessageContent>
-                {FIRST_ANSWER.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
+                {t.chat.first.map((paragraph) => (
+                  <p key={paragraph} className={mm ? "mm" : undefined}>{paragraph}</p>
                 ))}
               </MessageContent>
               <MessageSources>
@@ -830,9 +820,9 @@ const MessageThreadBlock = () => {
                 <MessageSource href="mailto:silverxmdev@gmail.com">
                   silverxmdev@gmail.com
                 </MessageSource>
-                <MessageSource href="#process">Four-step build</MessageSource>
+                <MessageSource href="#process">{t.chat.source}</MessageSource>
               </MessageSources>
-              <FeedbackActions copyText={FIRST_ANSWER.join("\n\n")} />
+              <FeedbackActions copyText={t.chat.first.join("\n\n")} />
               <MessageTimestamp dateTime="2026-12-07T16:24:00+06:30">
                 4:24 PM
               </MessageTimestamp>
@@ -842,8 +832,8 @@ const MessageThreadBlock = () => {
           <Message role="user">
             <MessageAvatar>U</MessageAvatar>
             <MessageBody>
-              <MessageContent>
-                Launch မတိုင်ခင် security ပါ စစ်ပေးနိုင်လား။
+              <MessageContent className={mm ? "mm" : undefined}>
+                {t.chat.user2}
               </MessageContent>
               <MessageTimestamp dateTime="2026-12-07T16:28:00+06:30">
                 4:28 PM
@@ -851,7 +841,7 @@ const MessageThreadBlock = () => {
             </MessageBody>
           </Message>
 
-          <StreamedMessage key={run} text={STREAMED_ANSWER} onReplay={replay} />
+          <StreamedMessage key={`${lang}-${run}`} text={t.chat.streamed} onReplay={replay} />
 
           <MessageThreadScrollButton />
         </MessageThread>

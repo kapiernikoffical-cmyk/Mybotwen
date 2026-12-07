@@ -14,10 +14,11 @@ interface NavItem {
 interface NavBarProps {
   items: NavItem[];
   className?: string;
+  labelClassName?: string;
 }
 
-export function NavBar({ items, className }: NavBarProps) {
-  const [activeTab, setActiveTab] = useState(items[0].name);
+export function NavBar({ items, className, labelClassName }: NavBarProps) {
+  const [activeTab, setActiveTab] = useState(items[0].url);
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
@@ -41,20 +42,20 @@ export function NavBar({ items, className }: NavBarProps) {
       <div className="pointer-events-auto flex items-center gap-3 rounded-full border border-border bg-background/80 px-1 py-1 shadow-lg backdrop-blur-lg">
         {items.map((item) => {
           const Icon = item.icon;
-          const isActive = activeTab === item.name;
+          const isActive = activeTab === item.url;
 
           return (
             <a
-              key={item.name}
+              key={item.url}
               href={item.url}
-              onClick={() => setActiveTab(item.name)}
+              onClick={() => setActiveTab(item.url)}
               className={cn(
                 "relative cursor-pointer text-sm font-semibold px-6 py-2 rounded-full transition-colors",
                 "text-foreground/80 hover:text-primary",
                 isActive && "bg-muted text-primary",
               )}
             >
-              <span className="hidden md:inline">{item.name}</span>
+              <span className={cn("hidden md:inline", labelClassName)}>{item.name}</span>
               <span className="md:hidden">
                 <Icon size={18} strokeWidth={2.5} />
               </span>

@@ -4,10 +4,8 @@ import { useEffect, useRef, useState, type ReactNode, type RefObject } from "rea
 import {
   MotionConfig,
   motion,
-  useAnimationFrame,
   useMotionTemplate,
   useMotionValue,
-  useReducedMotion,
   useSpring,
   useTransform,
   type MotionValue,
@@ -30,7 +28,6 @@ function useWanderingPointer(ref: RefObject<HTMLElement | null>) {
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
   const [isSteering, setIsSteering] = useState(false);
-  const reduce = useReducedMotion();
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -48,13 +45,6 @@ function useWanderingPointer(ref: RefObject<HTMLElement | null>) {
       el.removeEventListener("pointerleave", leave);
     };
   }, [ref, rawX, rawY]);
-  useAnimationFrame((time) => {
-    const el = ref.current;
-    if (!el || isSteering) return;
-    const t = reduce ? 0 : time;
-    rawX.set((0.5 + 0.38 * Math.sin(t / 1700)) * el.clientWidth);
-    rawY.set((0.5 + 0.28 * Math.sin(t / 850)) * el.clientHeight);
-  });
   const x: MotionValue<number> = useSpring(rawX, FOLLOW_SPRING);
   const y: MotionValue<number> = useSpring(rawY, FOLLOW_SPRING);
   return { x, y, isSteering };
@@ -67,38 +57,54 @@ const LAYER = "col-start-1 row-start-1 w-full min-w-0 px-1 py-6 text-center sm:p
 function LensHeadline({ title, hiddenTitle }: { title: string; hiddenTitle: string }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const { x, y, isSteering } = useWanderingPointer(boxRef);
-  const radius = useSpring(84, SPRING_SOFT);
+  const radius = useSpring(0, SPRING_SOFT);
   const diameter = useTransform(radius, (v) => v * 2);
   const lensMask = useMotionTemplate`radial-gradient(circle ${radius}px at ${x}px ${y}px, black 98%, transparent 100%)`;
   const surfaceMask = useMotionTemplate`radial-gradient(circle ${radius}px at ${x}px ${y}px, transparent 98%, black 100%)`;
+  const clearMask = "none";
   useEffect(() => {
-    radius.set(isSteering ? 124 : 84);
+    radius.set(isSteering ? 72 : 0);
   }, [isSteering, radius]);
   return (
     <div ref={boxRef} className="relative mt-4 grid w-full min-w-0 max-w-5xl touch-pan-y sm:cursor-none">
       <motion.h1
-        style={{ maskImage: surfaceMask, WebkitMaskImage: surfaceMask }}
+        style={{
+          maskImage: isSteering ? surfaceMask : clearMask,
+          WebkitMaskImage: isSteering ? surfaceMask : clearMask,
+        }}
         className={cn(LAYER, HEADLINE, "text-foreground")}
       >
         {title}
         <span className="sr-only"> {hiddenTitle}</span>
       </motion.h1>
+      <motion.span
+        aria-hidden
+        style={{
+          x,
+          y,
+          width: diameter,
+          height: diameter,
+          translateX: "-50%",
+          translateY: "-50%",
+          opacity: isSteering ? 1 : 0,
+        }}
+        className="pointer-events-none absolute top-0 left-0 z-10 rounded-full bg-primary shadow-2xl ring-1 ring-primary/30"
+      />
       <motion.p
         aria-hidden
-        style={{ maskImage: lensMask, WebkitMaskImage: lensMask }}
+        style={{
+          maskImage: isSteering ? lensMask : clearMask,
+          WebkitMaskImage: isSteering ? lensMask : clearMask,
+          opacity: isSteering ? 1 : 0,
+        }}
         className={cn(
           LAYER,
           HEADLINE,
-          "rounded-3xl bg-primary font-serif font-normal tracking-tight text-primary-foreground italic",
+          "z-20 font-serif font-normal tracking-tight text-primary-foreground italic",
         )}
       >
         {hiddenTitle}
       </motion.p>
-      <motion.span
-        aria-hidden
-        style={{ x, y, width: diameter, height: diameter, translateX: "-50%", translateY: "-50%" }}
-        className="pointer-events-none absolute top-0 left-0 rounded-full shadow-2xl ring-1 ring-primary/30"
-      />
     </div>
   );
 }
@@ -115,6 +121,7 @@ export interface XRayLensHeroProps {
   description: string;
   primaryCta: Cta;
   secondaryCta?: Cta;
+  hint?: string;
   className?: string;
 }
 
@@ -124,7 +131,7 @@ function CtaLink({ cta, primary }: { cta: Cta; primary?: boolean }) {
     <a
       href={cta.href}
       target={external ? "_blank" : undefined}
-      rel={external ? "noreferrer" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
       className={
         primary
           ? "group inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground"
@@ -146,6 +153,7 @@ export function XRayLensHero({
   description,
   primaryCta,
   secondaryCta,
+  hint = "Move across the headline.",
   className,
 }: XRayLensHeroProps) {
   return (
@@ -153,7 +161,7 @@ export function XRayLensHero({
       <section
         id="home"
         className={cn(
-          "relative isolate flex min-h-svh flex-col items-center justify-center overflow-x-clip bg-gradient-to-b from-muted via-background to-background px-4 py-24 pb-32 text-center sm:px-5 sm:pb-20",
+          "relative isolate flex min-h-svh flex-col items-center justify-center overflow-x-clip bg-transparent px-4 py-24 pb-32 text-center sm:px-5 sm:pb-20",
           className,
         )}
       >
@@ -172,7 +180,7 @@ export function XRayLensHero({
         <motion.div {...beat("title")} className="flex w-full justify-center">
           <LensHeadline title={title} hiddenTitle={hiddenTitle} />
         </motion.div>
-        <motion.p {...beat("description")} lang="my" className="mm max-w-xl text-base text-balance text-muted-foreground sm:text-lg">
+        <motion.p {...beat("description")} className="max-w-xl text-base text-balance text-muted-foreground sm:text-lg">
           {description}
         </motion.p>
         <motion.div {...beat("actions")} className="mt-8 flex flex-col items-center gap-5">
@@ -182,7 +190,7 @@ export function XRayLensHero({
           </div>
           <p className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
             <ScanSearch aria-hidden className="size-3.5" />
-            Headline ပေါ် mouse ရွှေ့ကြည့်ပါ
+            {hint}
           </p>
         </motion.div>
       </section>

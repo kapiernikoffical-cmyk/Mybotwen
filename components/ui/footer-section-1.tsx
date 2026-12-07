@@ -2,18 +2,13 @@
 import React from "react";
 import { SocialCloud } from "@/components/ui/footer-section-1-utils/social-cloud";
 import { motion, Variants } from "motion/react";
+import { useLanguage } from "@/components/language";
 import { SilverMark } from "@/components/silver-mark";
-
-const links = [
-  { label: "Services", href: "#services" },
-  { label: "Process", href: "#process" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Contact", href: "#contact" },
-  { label: "Telegram", href: "https://t.me/SilverXMM" },
-  { label: "Email", href: "mailto:silverxmdev@gmail.com" },
-];
+import { cn } from "@/lib/utils";
 
 export default function Footer1() {
+  const { lang, t } = useLanguage();
+  const mm = lang === "my";
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -39,7 +34,7 @@ export default function Footer1() {
   };
 
   return (
-    <footer className="w-full overflow-hidden bg-background pb-28 pt-12 text-foreground sm:pb-12">
+    <footer className="w-full overflow-hidden bg-transparent pb-28 pt-12 text-foreground sm:pb-12">
       <motion.div
         initial="hidden"
         whileInView="visible"
@@ -55,19 +50,19 @@ export default function Footer1() {
           variants={itemVariants}
           className="relative z-10 flex flex-wrap justify-center gap-x-8 gap-y-4 text-base font-medium"
         >
-          {links.map((item) => {
+          {t.footer.links.map((item) => {
             const external = item.href.startsWith("http");
             return (
               <motion.a
-                key={item.label}
+                key={item.href}
                 href={item.href}
                 target={external ? "_blank" : undefined}
-                rel={external ? "noreferrer" : undefined}
+                rel={external ? "noopener noreferrer" : undefined}
                 className="group relative px-2 py-1"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <span className="relative z-10 transition-colors duration-300 group-hover:text-foreground">
+                <span className={cn("relative z-10 transition-colors duration-300 group-hover:text-foreground", mm && "mm")}>
                   {item.label}
                 </span>
                 <motion.span
@@ -108,7 +103,7 @@ export default function Footer1() {
         viewport={{ once: true }}
         variants={itemVariants}
       >
-        <p>&copy; {new Date().getFullYear()} SILVERXM. Apps, websites, and Telegram bots.</p>
+        <p className={mm ? "mm" : undefined}>&copy; {new Date().getFullYear()} SILVERXM. {t.footer.line}</p>
       </motion.div>
     </footer>
   );
