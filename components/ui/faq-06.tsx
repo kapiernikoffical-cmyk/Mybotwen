@@ -74,34 +74,17 @@ interface FaqTitleProps extends Omit<React.ComponentProps<"h2">, "children"> {
 }
 
 const FaqTitle = ({ children, className, ...props }: FaqTitleProps) => {
-  const reduce = useReducedMotion();
-  const words = children.split(" ");
-  const half = Math.floor(words.length / 2);
-
   return (
     <h2
       data-slot="faq-title"
+      lang="my"
       className={cn(
-        "mx-auto max-w-3xl text-balance text-4xl font-medium leading-[1.04] tracking-tight sm:text-5xl",
+        "mm mx-auto max-w-3xl text-4xl font-medium text-foreground sm:text-5xl",
         className,
       )}
       {...props}
     >
-      {words.map((word, i) => (
-        <motion.span
-          key={`${word}-${i}`}
-          className={cn(
-            "me-[0.25em] inline-block",
-            i < half ? "text-muted-foreground" : "text-foreground",
-          )}
-          initial={reduce ? false : { opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, ease: EASE, delay: 0.2 + i * 0.08 }}
-        >
-          {word}
-        </motion.span>
-      ))}
+      {children}
     </h2>
   );
 };
@@ -169,10 +152,10 @@ const Faq06 = () => {
         >
           {FAQS.map((item, i) => (
             <FaqCard key={item.id} value={item.id} index={i}>
-              <AccordionTrigger className="gap-6 py-4 text-start text-base font-medium text-foreground hover:no-underline md:text-lg">
+              <AccordionTrigger className="mm gap-6 py-4 text-start text-base font-medium text-foreground hover:no-underline md:text-lg">
                 {item.q}
               </AccordionTrigger>
-              <AccordionContent className="pb-5 text-base text-muted-foreground">
+              <AccordionContent className="mm pb-5 text-base text-muted-foreground">
                 {item.a}
               </AccordionContent>
             </FaqCard>

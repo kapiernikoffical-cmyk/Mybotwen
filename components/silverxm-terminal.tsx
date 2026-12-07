@@ -11,7 +11,7 @@ export function SilverTerminal() {
         <p className="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
           Build session
         </p>
-        <h2 className="max-w-xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+        <h2 lang="my" className="mm max-w-xl text-3xl font-semibold text-balance sm:text-4xl">
           Workflow ကနေ source handover အထိ
         </h2>
         <p className="max-w-lg text-sm text-muted-foreground sm:text-base">

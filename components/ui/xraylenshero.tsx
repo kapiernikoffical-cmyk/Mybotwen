@@ -172,7 +172,7 @@ export function XRayLensHero({
         <motion.div {...beat("title")} className="flex w-full justify-center">
           <LensHeadline title={title} hiddenTitle={hiddenTitle} />
         </motion.div>
-        <motion.p {...beat("description")} className="max-w-xl text-base leading-relaxed text-balance text-muted-foreground sm:text-lg">
+        <motion.p {...beat("description")} lang="my" className="mm max-w-xl text-base text-balance text-muted-foreground sm:text-lg">
           {description}
         </motion.p>
         <motion.div {...beat("actions")} className="mt-8 flex flex-col items-center gap-5">

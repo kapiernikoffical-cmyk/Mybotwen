@@ -87,10 +87,10 @@ const Feature108 = ({
       <div className="container mx-auto px-6">
         <div className="flex flex-col items-center gap-4 text-center">
           <Badge variant="outline">{badge}</Badge>
-          <h2 className="max-w-2xl text-3xl font-semibold md:text-4xl">
+          <h2 lang="my" className="mm max-w-2xl text-3xl font-semibold md:text-4xl">
             {heading}
           </h2>
-          <p className="max-w-xl text-muted-foreground">{description}</p>
+          <p lang="my" className="mm max-w-xl text-muted-foreground">{description}</p>
         </div>
         <Tabs defaultValue={tabs[0].value} className="mt-8">
           <TabsList className="container flex flex-col items-center justify-center gap-4 sm:flex-row md:gap-10">
@@ -115,10 +115,10 @@ const Feature108 = ({
                   <Badge variant="outline" className="w-fit bg-background">
                     {tab.content.badge}
                   </Badge>
-                  <h3 className="text-3xl font-semibold lg:text-5xl">
+                  <h3 lang="my" className="mm text-3xl font-semibold lg:text-5xl">
                     {tab.content.title}
                   </h3>
-                  <p className="text-muted-foreground lg:text-lg">
+                  <p lang="my" className="mm text-muted-foreground lg:text-lg">
                     {tab.content.description}
                   </p>
                   <Button asChild className="mt-2.5 w-fit gap-2" size="lg">

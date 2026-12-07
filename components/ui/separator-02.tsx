@@ -29,7 +29,7 @@ const VerticalDemo = () => {
             </span>
           </div>
         </div>
-        <p className="max-w-md text-sm text-muted-foreground">
+        <p lang="my" className="mm max-w-md text-sm text-muted-foreground">
           တစ်နေရာတည်း ဆက်သွယ်တယ်။ Source code က မင်းပိုင်။ မြန်မာ၊ အင်္ဂလိပ် နှစ်ဘာသာ။
         </p>
       </div>

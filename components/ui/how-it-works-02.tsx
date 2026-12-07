@@ -32,11 +32,10 @@ export default function HowItWorks02() {
             How it works
           </span>
           <h2
-            className="text-balance font-semibold tracking-tight"
+            lang="my"
+            className="mm text-balance font-semibold"
             style={{
               fontSize: "clamp(1.85rem, 4vw, 2.75rem)",
-              letterSpacing: "-0.03em",
-              lineHeight: 1.08,
             }}
           >
             ရှင်းတဲ့ အဆင့် ၄ ဆင့်
@@ -60,7 +59,7 @@ export default function HowItWorks02() {
                   <h3 className="font-semibold tracking-tight text-foreground">
                     {s.title}
                   </h3>
-                  <p className="text-sm text-muted-foreground">{s.body}</p>
+                  <p lang="my" className="mm text-sm text-muted-foreground">{s.body}</p>
                 </div>
               </div>
             </li>

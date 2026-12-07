@@ -126,3 +126,10 @@
     font-family: var(--font-sans);
   }
 }
+
+.mm {
+  font-family: var(--font-mm), "Noto Sans Myanmar", "Myanmar Text", "Padauk", sans-serif;
+  letter-spacing: 0;
+  line-height: 1.65;
+  font-feature-settings: normal;
+}

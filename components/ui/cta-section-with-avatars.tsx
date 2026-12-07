@@ -50,29 +50,19 @@ export default function CTASectionwithAvatars({
   trustLabel = "silverxmdev@gmail.com",
   href = "https://t.me/SilverXMM",
 }: CTASectionwithAvatarsProps) {
-  const words = title.split(" ");
-
   return (
-    <section id="contact" className={cn("relative w-full scroll-mt-28 overflow-hidden py-24", className)}>
+    <section id="contact" className={cn("relative w-full scroll-mt-28 overflow-hidden bg-background py-24", className)}>
       <div className="mx-auto flex max-w-lg flex-col items-center gap-8 px-6 text-center">
-        <h2 className="relative z-10 text-3xl font-bold leading-[1.4] tracking-tight text-balance text-zinc-100 md:text-4xl lg:text-5xl">
-          {words.map((word, index) => (
-            <motion.span
-              key={`${word}-${index}`}
-              initial={{ opacity: 0, filter: "blur(6px)", y: 12 }}
-              whileInView={{ opacity: 1, filter: "blur(0px)", y: 0 }}
-              viewport={{ once: true }}
-              transition={{
-                duration: 0.4,
-                delay: index * 0.08,
-                ease: "easeInOut",
-              }}
-              className="me-[0.3em] inline leading-[1.4]"
-            >
-              {word}
-            </motion.span>
-          ))}
-        </h2>
+        <motion.h2
+          lang="my"
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.45, ease: "easeOut" }}
+          className="mm relative z-10 text-3xl font-bold text-zinc-100 md:text-4xl lg:text-5xl"
+        >
+          {title}
+        </motion.h2>
 
         <motion.p
           initial={{ opacity: 0 }}
